@@ -57,6 +57,12 @@ git restore kitchen.yml
 
 This preserves the staged platform and image updates while restoring the rest of the file to its previous state.
 
+#### Simplify suite pillar configuration
+
+After restoring `kitchen.yml`, check whether the suites repeat pillar file mappings under `pillars_from_files`. The template sets `pillars_from_directories` under the top-level `provisioner` to load files from `test/salt/pillar`.
+
+In each suite's `provisioner`, use `pillars` → `top.sls` to select the same pillars by their Salt SLS names. For example, use `default` for `default.sls` in the configured pillar directory. Remove the `pillars_from_files` entries once the directory and `top.sls` cover the files they previously mapped.
+
 ### 3. Remove the obsolete release configuration
 
 The release rules previously defined in `release-rules.js` have been incorporated into `release.config.js`.
